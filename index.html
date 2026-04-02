@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cotação do Dólar</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        text-align: center;
+        padding: 50px;
+      }
+
+      h1 {
+        margin-bottom: 30px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 12px;
+        width: 250px;
+        margin: auto;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .valor {
+        font-size: 22px;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+
+      .label {
+        margin-top: 15px;
+        font-size: 14px;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>💵 Cotação do Dólar (USD)</h1>
+
+    <div class="card">
+      <div class="label">Valor Atual</div>
+      <div id="atual" class="valor">--</div>
+
+      <div class="label">Maior do dia</div>
+      <div id="max" class="valor">--</div>
+
+      <div class="label">Menor do dia</div>
+      <div id="min" class="valor">--</div>
+    </div>
+
+    <script>
+      async function buscarCotacao() {
+        try {
+          const resposta = await fetch(
+            "https://economia.awesomeapi.com.br/json/last/USD-BRL",
+          );
+          const dados = await resposta.json();
+
+          const dolar = dados.USDBRL;
+
+          const atual = parseFloat(dolar.bid).toFixed(2);
+          const max = parseFloat(dolar.high).toFixed(2);
+          const min = parseFloat(dolar.low).toFixed(2);
+
+          document.getElementById("atual").innerText = "R$ " + atual;
+          document.getElementById("max").innerText = "R$ " + max;
+          document.getElementById("min").innerText = "R$ " + min;
+        } catch (erro) {
+          console.error("Erro ao buscar dados:", erro);
+        }
+      }
+
+      // Atualiza ao carregar
+      buscarCotacao();
+
+      // Atualiza a cada 10 segundos
+      setInterval(buscarCotacao, 10000);
+    </script>
+  </body>
+</html>
